@@ -1,96 +1,103 @@
-🎬 CineBox
+# 🎬 CineBox
 
-CineBox is a Spring Boot based REST API that integrates with the TMDB (The Movie Database) API and provides secure movie-related functionality using JWT authentication.
+> A secure, production-ready REST API for movie discovery — built with Spring Boot, integrated with TMDB, and protected with JWT authentication.
 
-🚀 Features
+---
 
-🔐 JWT Authentication & Authorization
+## ✨ Features
 
-🎥 TMDB API Integration (Popular Movies, Movie Details)
+- 🔐 **JWT Authentication & Authorization** — Stateless, token-based security
+- 🎥 **TMDB API Integration** — Fetch popular movies and detailed movie info
+- 🗄 **PostgreSQL Database** — Persistent, relational data storage
+- 📦 **Liquibase Migrations** — Version-controlled database schema management
+- 📄 **OpenAPI / Swagger UI** — Interactive, auto-generated API documentation
+- 🧱 **Layered Architecture** — Clean separation of concerns (Controller → Service → Repository)
+- 🔑 **Environment-based Configuration** — Zero hardcoded secrets
 
-🗄 PostgreSQL Database
+---
 
-📦 Liquibase Database Migrations
+## 🛠 Tech Stack
 
-📄 OpenAPI / Swagger UI Documentation
+| Category | Technology |
+|----------|------------|
+| Language | Java 21 |
+| Framework | Spring Boot 3 |
+| Security | Spring Security + JWT |
+| Persistence | Spring Data JPA |
+| Database | PostgreSQL |
+| Migrations | Liquibase |
+| HTTP Client | OpenFeign |
+| API Docs | SpringDoc OpenAPI (Swagger) |
+| Build Tool | Gradle |
 
-🧱 Layered Architecture (Controller → Service → Repository)
+---
 
-🔑 Environment-based configuration (No hardcoded secrets)
+## 📂 Project Structure
 
-🛠 Tech Stack
-
-Java 21
-
-Spring Boot 3
-
-Spring Security
-
-Spring Data JPA
-
-PostgreSQL
-
-Liquibase
-
-OpenFeign
-
-Swagger (SpringDoc OpenAPI)
-
-📂 Project Structure
+```
 src/main/java/org/cinebox/cineboxy
-├── controller
-├── service
-├── repository
-├── security
-├── dto
-└── config
+├── controller      # REST endpoints
+├── service         # Business logic
+├── repository      # Data access layer
+├── security        # JWT filters & configuration
+├── dto             # Data Transfer Objects
+└── config          # Application & bean configuration
+```
 
-⚙️ Setup Instructions
-1️⃣ Clone the repository
+---
+
+## ⚙️ Getting Started
+
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/cavidgulaliyev/CineBoxV1.git
+cd CineBoxV1
+```
 
-2️⃣ Configure Environment Variables
+### 2. Configure Environment Variables
 
-Before running the application, set the following environment variables:
+The application requires the following environment variables to be set before running:
 
-DB_USERNAME → PostgreSQL username
+| Variable | Description |
+|----------|-------------|
+| `DB_USERNAME` | PostgreSQL database username |
+| `DB_PASSWORD` | PostgreSQL database password |
+| `TMDB_API_KEY` | Your TMDB API key |
+| `JWT_SECRET` | Secret key for JWT signing (minimum 32 characters) |
 
-DB_PASSWORD → PostgreSQL password
+> **IntelliJ IDEA:** Go to `Run → Edit Configurations → Environment Variables` and add the variables above.
 
-TMDB_API_KEY → TMDB API key
+### 3. Run the Application
 
-JWT_SECRET → At least 32 characters secret key
-
-Example (IntelliJ):
-Run → Edit Configurations → Environment Variables
-
-3️⃣ Run the application
+```bash
 ./gradlew bootRun
+```
 
+The application will start at: **http://localhost:8080**
 
-Application will start at:
+---
 
-http://localhost:8080
+## 📖 API Documentation
 
-📖 API Documentation
+Once the application is running, you can explore all available endpoints via Swagger UI:
 
-Swagger UI:
-http://localhost:8080/swagger-ui.html
+| Interface | URL |
+|-----------|-----|
+| Swagger UI | http://localhost:8080/swagger-ui.html |
+| OpenAPI JSON | http://localhost:8080/api-docs |
 
-OpenAPI Docs:
-http://localhost:8080/api-docs
+---
 
-🔐 Security
+## 🔐 Security
 
-JWT-based authentication
+- All protected endpoints require a valid **JWT Bearer token**
+- Secrets and API keys are managed exclusively via **environment variables**
+- No sensitive values are hardcoded in the source code or committed to version control
 
-Secrets managed via environment variables
+---
 
-No hardcoded API keys or passwords
+## 👨‍💻 Author
 
-Clean Git history
-
-👨‍💻 Author
-
-Cavid Gulaliyev
+**Cavid Gulaliyev**  
 Java Backend Developer
