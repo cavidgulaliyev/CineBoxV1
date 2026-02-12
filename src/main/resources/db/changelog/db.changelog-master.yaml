@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-create-user-table.yaml
+  - include:
+      file: db/changelog/changes/002-create-watch-list-table.yaml
+  - include:
+      file: db/changelog/changes/003-create-review-table.yaml
+  - include:
+      file: db/changelog/changes/004-add-indexes.yaml
+  - include:
+      file: db/changelog/changes/005-create-movie-table.yaml

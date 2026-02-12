@@ -1,0 +1,87 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-add-indexes
+      author: developer
+      changes:
+        - createIndex:
+            tableName: users
+            indexName: idx_users_email
+            columns:
+              - column:
+                  name: email
+
+        - createIndex:
+            tableName: users
+            indexName: idx_users_username
+            columns:
+              - column:
+                  name: username
+
+        - createIndex:
+            tableName: watch_list
+            indexName: idx_watch_list_user_id
+            columns:
+              - column:
+                  name: user_id
+
+        - createIndex:
+            tableName: watch_list
+            indexName: idx_watch_list_movie_id
+            columns:
+              - column:
+                  name: movie_id
+
+        - createIndex:
+            tableName: watch_list
+            indexName: idx_watch_list_status
+            columns:
+              - column:
+                  name: status
+
+        - createIndex:
+            tableName: reviews
+            indexName: idx_reviews_user_id
+            columns:
+              - column:
+                  name: user_id
+
+        - createIndex:
+            tableName: reviews
+            indexName: idx_reviews_movie_id
+            columns:
+              - column:
+                  name: movie_id
+
+        - createIndex:
+            tableName: reviews
+            indexName: idx_reviews_created_at
+            columns:
+              - column:
+                  name: created_at
+                  descending: true
+
+      rollback:
+        - dropIndex:
+            tableName: users
+            indexName: idx_users_email
+        - dropIndex:
+            tableName: users
+            indexName: idx_users_username
+        - dropIndex:
+            tableName: watch_list
+            indexName: idx_watch_list_user_id
+        - dropIndex:
+            tableName: watch_list
+            indexName: idx_watch_list_movie_id
+        - dropIndex:
+            tableName: watch_list
+            indexName: idx_watch_list_status
+        - dropIndex:
+            tableName: reviews
+            indexName: idx_reviews_user_id
+        - dropIndex:
+            tableName: reviews
+            indexName: idx_reviews_movie_id
+        - dropIndex:
+            tableName: reviews
+            indexName: idx_reviews_created_at
